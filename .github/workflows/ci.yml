@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile UNO sketches
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr@1.8.8
+          arduino-cli lib update-index
+          arduino-cli lib install "MFRC522@1.4.12" "Adafruit NeoPixel@1.15.5" "DHTlib@0.1.38"
+
+      - name: Compile two integrated firmwares and ten examples
+        run: python3 tools/compile_all.py
+
+  offline-tests:
+    name: Orange Pi offline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libglib2.0-0
+          python -m pip install -r experiments/orange_pi/requirements.txt
+
+      - name: Run tests without hardware
+        run: python experiments/orange_pi/test_offline.py -v
