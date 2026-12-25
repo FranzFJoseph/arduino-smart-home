@@ -13,6 +13,15 @@
 | 香橙派早期原型 | 历史记录中有授权开门和无人脸拒绝。本次使用模拟输入完成 7 项离线测试 | 摄像头、识别准确率、真实串口、无人值守启动 |
 | ASRPRO 转发 | PowerShell 语法检查通过 | 语音板下载、口令识别和双串口联调 |
 
+## GitHub 自动检查
+
+点击首页的 CI 徽章可查看 [main 分支运行记录](https://github.com/FranzFJoseph/arduino-smart-home/actions/workflows/ci.yml?query=branch%3Amain)。[工作流](../.github/workflows/ci.yml)在推送代码、提交或更新拉取请求时运行，也支持手动触发。
+
+- **Compile UNO sketches** 在 Ubuntu 上使用 Arduino CLI 1.6.1、Arduino AVR Boards 1.8.8 和[指定版本的三个库](build.md)，运行 `python3 tools/compile_all.py`。当前包括两份整合固件和十个独立示例。
+- **Orange Pi offline tests** 使用 Python 3.12 运行 `python experiments/orange_pi/test_offline.py -v`。当前七项测试使用模拟输入，不连接摄像头或串口。
+
+徽章显示主分支最近一次检查的结果。检查通过后，仍需用实物验证供电、机械行程和识别效果。下表保留首次整理时的 Windows 本地编译记录，当前 CI 的工具版本与输出请看对应运行日志。
+
 ## 本地编译结果
 
 环境为 Windows、Arduino CLI 1.5.1、Arduino AVR Boards 1.8.8，目标 `arduino:avr:uno`。使用独立的 CLI 配置和用户库目录，仅装入[编译页](build.md)所列三份外部库。下表记录本次编译器输出，单位为字节。最后一列统计全局变量，运行时的栈和临时对象还要占用 SRAM。

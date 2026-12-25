@@ -1,5 +1,7 @@
 # 智能家居小房子 · Arduino UNO R3
 
+[![主分支固件编译与离线测试](https://github.com/FranzFJoseph/arduino-smart-home/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/FranzFJoseph/arduino-smart-home/actions/workflows/ci.yml?query=branch%3Amain)
+
 这是一份从小学期课程项目中整理出来的硬件实践记录。两块 UNO 各管一部分，一块负责前门，另一块负责温湿度、风扇、灯光和车库。只拿到一块板，也可以从任意一个小实验开始。
 
 [课程手册 PDF](attachments/course-handbook.pdf) · [35 个实验与 18 张接线图](attachments/README.md) · [双板接线](docs/wiring.md) · [串口协议](docs/serial.md) · [编译指南](docs/build.md)
@@ -46,6 +48,9 @@ flowchart LR
 
 ## 贡献者与许可
 
-当前公开署名为 [@FranzFJoseph](https://github.com/FranzFJoseph)。原课程项目由团队协作完成，此处仅列已确认的仓库贡献者。
+原课程项目由团队协作完成。以下按公开仓库中的贡献列出署名。
+
+- [@FranzFJoseph](https://github.com/FranzFJoseph) 整理并维护硬件固件、独立实验、课程附件与配套文档。
+- [@device111222](https://github.com/device111222) 在 [PR #2](https://github.com/FranzFJoseph/arduino-smart-home/pull/2) 中加入 GitHub Actions，自动编译 UNO 程序并运行香橙派原型的离线测试。
 
 项目原创代码和配套文档采用 [MIT 许可证](LICENSE)。[学院课程附件](attachments/README.md)按授权整理分享，未纳入本项目的 MIT 授权范围。第三方依赖遵循各自的许可证。
